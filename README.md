@@ -25,8 +25,8 @@ PHP Handlebars compiles and executes complex templates over 40% faster than Ligh
 
 | Library            | Compile time | Runtime | Total time | Peak memory usage |
 |--------------------|--------------|---------|------------|-------------------|
-| LightnCandy 1.2.6  | 5.0 ms       | 2.4 ms  | 7.4 ms     | 5.3 MB            |
-| PHP Handlebars 2.1 | 2.8 ms       | 1.4 ms  | 4.2 ms     | 1.8 MB            |
+| LightnCandy 1.2.6  | 5.1 ms       | 2.5 ms  | 7.6 ms     | 5.3 MB            |
+| PHP Handlebars 2.1 | 2.9 ms       | 1.5 ms  | 4.3 ms     | 1.8 MB            |
 
 _Tested on PHP 8.5 with the JIT enabled. See the `benchmark` branch to run the same test._
 
