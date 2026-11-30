@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3639b728afdd5afe4a9b12a70d2a3f6f",
+    "content-hash": "5289e56b2fb6efbda2ff8245f0fde0f7",
     "packages": [
         {
             "name": "devtheorem/php-handlebars-parser",
-            "version": "v2.1.1",
+            "version": "v2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devtheorem/php-handlebars-parser.git",
-                "reference": "a45b34baeb7d5304787aa30380758177b4193773"
+                "reference": "7f90f32d6c964887048702a59a30099596c751d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devtheorem/php-handlebars-parser/zipball/a45b34baeb7d5304787aa30380758177b4193773",
-                "reference": "a45b34baeb7d5304787aa30380758177b4193773",
+                "url": "https://api.github.com/repos/devtheorem/php-handlebars-parser/zipball/7f90f32d6c964887048702a59a30099596c751d6",
+                "reference": "7f90f32d6c964887048702a59a30099596c751d6",
                 "shasum": ""
             },
             "require": {
@@ -26,8 +26,8 @@
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "ircmaxell/php-yacc": "^0.0.8",
-                "jbboehr/handlebars-spec": "dev-master",
-                "phpstan/phpstan": "^2.1.54",
+                "jbboehr/handlebars-spec": "^204.7.9",
+                "phpstan/phpstan": "^2.3",
                 "phpunit/phpunit": "^11.5"
             },
             "type": "library",
@@ -56,9 +56,10 @@
             ],
             "support": {
                 "issues": "https://github.com/devtheorem/php-handlebars-parser/issues",
-                "source": "https://github.com/devtheorem/php-handlebars-parser/tree/v2.1.1"
+                "source": "https://github.com/devtheorem/php-handlebars-parser/tree/v2.1.2"
             },
-            "time": "2026-04-29T19:31:33+00:00"
+            "time": "2026-11-30T18:01:43+00:00",
+            "published-time": "2026-11-30T18:03:09+00:00"
         }
     ],
     "packages-dev": [
@@ -633,19 +634,21 @@
         },
         {
             "name": "jbboehr/handlebars-spec",
-            "version": "dev-master",
+            "version": "v204.7.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jbboehr/handlebars-spec.git",
-                "reference": "0fbf7ecdcd7ed789139f475fd40bfcf0520b0e9a"
+                "reference": "748917a4b4ee6db152764b05c856b06b15892e3c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jbboehr/handlebars-spec/zipball/0fbf7ecdcd7ed789139f475fd40bfcf0520b0e9a",
-                "reference": "0fbf7ecdcd7ed789139f475fd40bfcf0520b0e9a",
+                "url": "https://api.github.com/repos/jbboehr/handlebars-spec/zipball/748917a4b4ee6db152764b05c856b06b15892e3c",
+                "reference": "748917a4b4ee6db152764b05c856b06b15892e3c",
                 "shasum": ""
             },
-            "default-branch": true,
+            "require-dev": {
+                "jbboehr/doctrine-of-the-second-sun": "dev-master"
+            },
             "type": "library",
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -657,17 +660,18 @@
                     "email": "jbboehr@gmail.com"
                 }
             ],
-            "description": "Handlebars Specification",
-            "homepage": "http://github.com/jbboehr/handlebars-spec",
+            "description": "JSON test fixtures derived from the Handlebars.js test suite",
+            "homepage": "https://github.com/jbboehr/handlebars-spec",
             "keywords": [
                 "handlebars",
                 "mustache"
             ],
             "support": {
                 "issues": "https://github.com/jbboehr/handlebars-spec/issues",
-                "source": "https://github.com/jbboehr/handlebars-spec/tree/develop"
+                "source": "https://github.com/jbboehr/handlebars-spec/tree/v204.7.9"
             },
-            "time": "2024-09-28T07:26:29+00:00"
+            "time": "2026-09-06T18:20:14+00:00",
+            "published-time": "2026-09-06T18:29:11+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -4666,9 +4670,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "jbboehr/handlebars-spec": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

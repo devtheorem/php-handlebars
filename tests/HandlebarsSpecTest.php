@@ -45,10 +45,6 @@ class HandlebarsSpecTest extends TestCase
             $this->markTestIncomplete('Not supported case: just skip it');
         }
 
-        // FIX SPEC
-        if ($spec['it'] === 'should take presednece over parent block params') {
-            $spec['helpers']['goodbyes']['php'] = str_replace('static $value = 0;', 'static $value = 1;', $spec['helpers']['goodbyes']['php']);
-        }
         self::addDataHelpers($spec);
 
         $options = new Options(
