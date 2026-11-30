@@ -7,11 +7,11 @@ jobs:
 
     strategy:
       matrix:
-        php: [ '8.2', '8.3', '8.4', '8.5' ]
+        php: [ '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: true
 
@@ -28,14 +28,14 @@ jobs:
         run: composer validate --strict
 
       - name: Install Composer dependencies
-        uses: "ramsey/composer-install@v3"
+        uses: "ramsey/composer-install@v4"
 
       - name: Run PHPUnit
         run: composer test
 
       - name: Perform static analysis
         run: composer analyze -- --error-format=github
-        if: ${{ matrix.php == '8.5' }}
+        if: ${{ matrix.php == '8.6' }}
 
       - name: Check Formatting
         run: vendor/bin/php-cs-fixer check -v --show-progress=dots --stop-on-violation --using-cache=no
