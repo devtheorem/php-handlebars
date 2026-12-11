@@ -30,6 +30,13 @@ PHP Handlebars compiles and executes complex templates over 40% faster than Ligh
 
 _Tested on PHP 8.5 with the JIT enabled. See the `benchmark` branch to run the same test._
 
+Speed isn't the only difference, though. LightnCandy is no longer maintained, has many known parsing
+and rendering bugs, and fails a significant number of the official Handlebars.js spec tests.
+PHP Handlebars fixes these issues and many more, including nested `else if` validation, single-quoted
+strings and escaped quotes, hash arguments containing line breaks, raw block parsing, nested partial
+indentation, `@partial-block` in nested partials, and precompiled partials passed at runtime. See the
+[changelog](CHANGELOG.md) for details.
+
 ## Installation
 ```
 composer require devtheorem/php-handlebars
