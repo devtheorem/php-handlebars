@@ -177,38 +177,38 @@ final class Runtime
     }
 
     /**
-     * Build a RuntimeContext from raw render options.
+     * Build the root RuntimeContext from public render options.
      *
-     * @param RenderOptions|array{_cx?: RuntimeContext} $options
+     * @param RenderOptions $options
      */
-    public static function createContext(mixed $context, array $options): RuntimeContext
+    public static function createRootContext(mixed $context, array $options): RuntimeContext
     {
-        $parentCx = $options['_cx'] ?? null;
         $data = $options['data'] ?? [];
-
-        if ($parentCx !== null) {
-            // Partial context: reuse the parent's already-merged helpers, partials, and resolver directly.
-            // PHP copy-on-write ensures inlinePartials is only copied if the partial registers a new {{#* inline}} partial.
-            // invokePartial() always passes the caller's current data frame via options, so partials inherit @index, @key, etc.
-            // Unset 'root' first to break the reference established by `$in = &$cx->data['root']` in the
-            // calling template; a direct assignment would write through it and corrupt the caller's $in.
-            unset($data['root']);
-            $data['root'] = $context;
-            return new RuntimeContext(
-                helpers: $parentCx->helpers,
-                partials: $parentCx->partials,
-                partialResolver: $parentCx->partialResolver,
-                inlinePartials: $parentCx->inlinePartials,
-                depths: $parentCx->depths,
-                data: $data,
-            );
-        }
-
         $data['root'] ??= $context;
         return new RuntimeContext(
             helpers: array_replace(Runtime::defaultHelpers(), $options['helpers'] ?? []),
             partials: $options['partials'] ?? [],
             partialResolver: $options['partialResolver'] ?? null,
+            data: $data,
+        );
+    }
+
+    /**
+     * Build a child RuntimeContext for partial/partial-block rendering.
+     */
+    private static function createPartialContext(RuntimeContext $parentCx, mixed $context): RuntimeContext
+    {
+        // Partial context: reuse the parent's already-merged helpers, partials, and resolver directly.
+        // PHP copy-on-write ensures inlinePartials is only copied if the partial registers a new {{#* inline}} partial.
+        $data = $parentCx->data;
+        unset($data['root']);
+        $data['root'] = $context;
+        return new RuntimeContext(
+            helpers: $parentCx->helpers,
+            partials: $parentCx->partials,
+            partialResolver: $parentCx->partialResolver,
+            inlinePartials: $parentCx->inlinePartials,
+            depths: $parentCx->depths,
             data: $data,
         );
     }
@@ -428,32 +428,38 @@ final class Runtime
         if ($fn === null) {
             if ($partialBlock !== null && $name !== null) {
                 // Partial not found; render the block body as failover (mirrors HBS.js behavior).
-                return $partialBlock($context, ['data' => $cx->data, '_cx' => $cx]);
+                return $partialBlock($context, self::createPartialContext($cx, $context));
             }
             $name ??= 'undefined'; // match HBS.js error
             throw new \Exception("The partial $name could not be found");
         }
 
+        if (!$fn instanceof Closure) {
+            throw new \Exception("The partial $name is not a compiled template");
+        }
+
         // Install a wrapper as the active @partial-block so the partial can invoke it via {{> @partial-block}}.
-        // Mirrors HBS.js invokePartial: the wrapper receives the current data frame, restores partial-block to
-        // currentPartialBlock (captured from the closure), then calls the block content with that frame.
+        // The wrapper restores partial-block to currentBlock (captured from the closure) before calling the block.
+        // Only invokePartial() passes a RuntimeContext; template calls receive a clean root context.
         if ($partialBlock !== null) {
             $currentBlock = $cx->data['partial-block'] ?? null;
-            $cx->data['partial-block'] = static function (mixed $context = null, array $options = []) use ($partialBlock, $currentBlock): string {
-                $options['data'] ??= [];
-                $options['data']['partial-block'] = $currentBlock;
-                return $partialBlock($context, $options);
+            $cx->data['partial-block'] = static function (mixed $context = null, ?RuntimeContext $partialCx = null) use ($partialBlock, $currentBlock): string {
+                // Calls from templates (for example {{#if @partial-block}}) get a clean root context
+                // and cannot supply runtime options.
+                $targetCx = $partialCx ?? self::createRootContext($context, []);
+                $targetCx->data['partial-block'] = $currentBlock;
+                return $partialBlock($context, $targetCx);
             };
         }
 
         // In compat mode, push the caller's current context onto depths before creating the partial
-        // context so the partial can walk up to the caller's scope. createContext() (called inside
-        // the partial closure) copies $parentCx->depths, so the push must happen here, before $fn().
+        // context so the partial can walk up to the caller's scope. The child context copies the
+        // caller's depths, so the push must happen before it is created.
         if ($callerIn !== null) {
             $cx->depths[] = $callerIn;
         }
         try {
-            $result = $fn($context, ['data' => $cx->data, '_cx' => $cx]);
+            $result = $fn($context, self::createPartialContext($cx, $context));
         } finally {
             if ($callerIn !== null) {
                 array_pop($cx->depths);

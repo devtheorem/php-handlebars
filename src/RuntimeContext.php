@@ -11,7 +11,7 @@ final class RuntimeContext
 {
     /**
      * @param array<Closure> $helpers
-     * @param array<Closure> $partials runtime-registered partials (persistent)
+     * @param array<Closure> $partials compiled partial closures (persistent)
      * @param array<Closure> $inlinePartials block-scoped {{#* inline}} partials (reset on fn() return)
      * @param array<mixed> $depths
      * @param array<mixed> $data

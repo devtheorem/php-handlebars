@@ -82,20 +82,26 @@ final class Compiler
     {
         $defs = $this->programDefs ? "\n " . implode("\n ", $this->programDefs) : '';
         $closure = self::templateClosure($code, $defs . "\n \$in = &\$cx->data['root'];");
-        return "use " . Runtime::class . " as LR;\nreturn $closure;";
+        return "use " . Runtime::class . " as RT;\nuse " . RuntimeContext::class . " as RC;\nreturn $closure;";
     }
 
     /**
-     * Build a partial/template closure string.
+     * Build a public/internal template closure string.
+     *
+     * At the outermost call, the second argument is the public render options array and a root
+     * RuntimeContext is created. Internal calls (partials, inline partials, and partial blocks)
+     * pass an existing RuntimeContext directly.
+     *
      * @param string $code PHP expression to return (e.g. the result of compileProgram())
+     * @param string $stmts PHP statements to run before the return
      * @param string $useVars comma-separated variables to capture (e.g. '$blockParams'), or '' for none
      */
     private static function templateClosure(string $code, string $stmts = '', string $useVars = ''): string
     {
         $use = $useVars !== '' ? " use ($useVars)" : '';
         return <<<PHP
-            function (mixed \$in = null, array \$options = [])$use {
-             \$cx = LR::createContext(\$in, \$options);$stmts
+            function (mixed \$in = null, array|RC \$options = [])$use {
+             \$cx = \$options instanceof RC ? \$options : RT::createRootContext(\$in, \$options);$stmts
              return $code;
             }
             PHP;
@@ -695,7 +701,7 @@ final class Compiler
 
     /**
      * Build a left-associative chain of runtime function calls over the given parts.
-     * e.g. buildCallChain('f', '$in', ['a','b']) → "LR::f(LR::f($in, 'a'), 'b')"
+     * e.g. buildCallChain('f', '$in', ['a','b']) → "RT::f(RT::f($in, 'a'), 'b')"
      * @param string[] $parts
      */
     private static function buildCallChain(string $fn, string $base, array $parts): string
@@ -764,7 +770,7 @@ final class Compiler
      */
     private static function getRuntimeFunc(string $name, string $args): string
     {
-        return "LR::$name($args)";
+        return "RT::$name($args)";
     }
 
     private static function quote(string $string): string
