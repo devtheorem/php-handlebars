@@ -305,6 +305,15 @@ Block helpers that inject `@`-prefixed variables should create a child data fram
 via the `data` key (e.g. `$options->fn($context, ['data' => $frame])`). This mirrors `Handlebars.createFrame()`
 in Handlebars.js, isolating the helper's variables while still inheriting parent data such as `@root`.
 
+## Security
+
+If you allow users to supply their own template source to `Handlebars::compile()` or
+`Handlebars::precompile()`, treat that source as untrusted: limit the helpers, partials, and context data
+available to those templates (including only data safe for them to read) and consider limiting template size
+or complexity to prevent excessive rendering work. Keep PHP Handlebars updated with the latest security fixes.
+See [Handlebars.js Security](https://handlebarsjs.com/guide/security.html); the same guidance
+about user-supplied templates and compiling/rendering templates on the server applies to PHP Handlebars.
+
 ## Missing Features
 
 All syntax and language features from Handlebars.js 4.7.9 should work the same in PHP Handlebars,

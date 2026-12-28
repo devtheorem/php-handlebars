@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.1] Security Fix - 2026-12-28
+
+### Security
+- Fixed PHP code injection via `@partial-block` runtime options in versions 2.0.0 through 2.2.0
+  ([GHSA-r3m7-f4gq-3cg7](https://github.com/devtheorem/php-handlebars/security/advisories/GHSA-r3m7-f4gq-3cg7)).
+  Partials must now be a compiled `Closure`, and template, inline-partial, and partial-block closures receive
+  a typed `RuntimeContext` internally instead of accepting template-accessible runtime options.
+
+### Changed
+- Precompiled templates now use a unified template closure signature. Regenerate precompiled templates after
+  updating, as described in the readme.
+
 ## [2.2.0] Empty String Lookup - 2026-08-28
 
 ### Added
@@ -326,6 +338,7 @@ Initial release after forking from LightnCandy 1.2.6.
 - HTML documentation.
 - Dozens of unnecessary feature flags.
 
+[2.2.1]: https://github.com/devtheorem/php-handlebars/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/devtheorem/php-handlebars/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/devtheorem/php-handlebars/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/devtheorem/php-handlebars/compare/v1.2.3...v2.0.0
