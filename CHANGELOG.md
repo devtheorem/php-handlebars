@@ -11,6 +11,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Partials must now be a compiled `Closure`, and template, inline-partial, and partial-block closures receive
   a typed `RuntimeContext` internally instead of accepting template-accessible runtime options.
 
+> [!NOTE]  
+> This vulnerability only impacts applications that compile user-controlled templates.
+> Applications which only compile their own trusted templates are not affected, even when
+> rendering them with untrusted data.
+
 ### Changed
 - Precompiled templates now use a unified template closure signature. Regenerate precompiled templates after
   updating, as described in the readme.
